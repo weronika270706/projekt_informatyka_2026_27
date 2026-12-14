@@ -1,4 +1,5 @@
 #include <SFML/Graphics.hpp>
+#pragma once
 #include <array> //uzywamy array zmaist stderr
 
 class Stone : public sf:: RectangleShape //Dziedziczenie
@@ -31,7 +32,7 @@ public:
 }
 };
 
-const std::array<sf::Color, 4> Stone::m_colorLUT = {
+inline const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Transparent, //l=0
     sf::Color::Red, //l=1
     sf::Color::Yellow, //l=2
@@ -39,7 +40,7 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
 };
 
 
-Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L = 1)
+inline Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L)
 {
     m_punktyZycia = L;
     m_jestZniszczony = false;
