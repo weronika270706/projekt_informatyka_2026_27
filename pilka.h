@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <cmath>
 #include "paletka.h"
+#include <cmath>
 
 class Pilka {
 private:

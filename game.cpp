@@ -10,7 +10,7 @@ Game::Game()
     : m_window(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "Arkanoid test"),
       m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
       m_pilka(320.f, 300.f, 4.f, 3.f, 8.f) {
-    m_window.setFramerateLimit(60);
+      m_window.setFramerateLimit(60);
 
     // generowanie poziomu
     const int ILOSC_KOLUMN = 6;
@@ -22,7 +22,13 @@ Game::Game()
         for (int x = 0; x < ILOSC_KOLUMN; x++) {
             float posX = x * (ROZMIAR_BLOKU_X + 2.f);
             float posY = y * (ROZMIAR_BLOKU_Y + 2.f) + 50.f;
-            int L = (y < 1) ? 3 : (y < 3) ? 2 : 1;
+            int L = 0;
+            if (y == 0)
+                L = 1;
+            if (y >= 1)
+                L = 2;
+            if (y >= 2)
+                L = 3;
             m_bloki.emplace_back(sf::Vector2f(posX, posY), sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y), L);
         }
     }
@@ -32,7 +38,9 @@ void Game::run() {
     while (m_window.isOpen()) {
         sf::Time dt = m_deltaClock.restart();
         processEvents();
-        update(dt);
+        if (!m_pauza) {
+            update(dt);
+        }
         render();
     }
 }
@@ -41,6 +49,25 @@ void Game::processEvents() {
     while (const std::optional event = m_window.pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
             m_window.close();
+        }
+        if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+            if (keyPressed->scancode == sf::Keyboard::Scancode::P) {
+                m_pauza = !m_pauza;   // przełącz pauzę
+                if (m_pauza) {
+                    m_zapis.capture(m_paletka, m_pilka, m_bloki);  // zrób "zdjęcie"
+                    std::cout << "PAUZA - zapisano stan gry\n";
+                }
+            }
+            //zapis gry do pliku po naciśnięciu S
+            if (keyPressed->scancode == sf::Keyboard::Scancode::S) {
+                GameState zapis;
+                zapis.capture(m_paletka, m_pilka, m_bloki);
+                if (zapis.saveToFile("zapis.txt")) {
+                    std::cout << "Gra zapisana!\n";
+                } else {
+                    std::cout << "Blad zapisu!\n";
+                }
+            }
         }
     }
 }
@@ -73,7 +100,7 @@ void Game::update(sf::Time dt) {
         }
     }
 
-    // Usuwanie zniszczonych bloków
+    // Usuwanie zniszczonych blokow
     m_bloki.erase(
         std::remove_if(m_bloki.begin(), m_bloki.end(),
                        [](const Stone& s) { return s.isDestroyed(); }),
