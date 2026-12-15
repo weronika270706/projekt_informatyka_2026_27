@@ -13,7 +13,11 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 add_executable(Arkanoid main.cpp
+        game.cpp
+        menu.cpp
         paletka.h
         pilka.h
-        Stone.h)
+        Stone.h
+        game.h
+        menu.h)
 target_link_libraries(Arkanoid PRIVATE SFML::Graphics)

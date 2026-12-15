@@ -23,18 +23,13 @@ public:
         return m_jestZniszczony;
     }
 
-    int getHp() const
-    {
-        return m_punktyZycia;
-    }
-
     void draw(sf::RenderTarget& target) const
-{
-    if (!m_jestZniszczony)
     {
-        target.draw(*this);
+        if (!m_jestZniszczony)
+        {
+            target.draw(*this);
+        }
     }
-}
 };
 
 inline const std::array<sf::Color, 4> Stone::m_colorLUT = {
