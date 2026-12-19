@@ -16,4 +16,8 @@ public:
     Game();
     void update(sf::Time dt);
     void render(sf::RenderTarget& target);
+
+    const Paletka& getPaletka() const { return m_paletka; }
+    const Pilka& getPilka() const { return m_pilka; }
+    const std::vector<Stone>& getBloki() const { return m_bloki; }
 };

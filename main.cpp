@@ -2,8 +2,9 @@
 #include <iostream>
 #include "game.h"
 #include "Menu.h"
+#include "GameState.h"
 
-enum class GameState { Menu, Playing, Scores, Exiting };
+enum class AppState { Menu, Playing, Scores, Exiting };
 
 int main() {
     const float WIDTH = 800.f;
@@ -14,8 +15,10 @@ int main() {
 
     Menu menu(window.getSize().x, window.getSize().y);
     Game game;
-    GameState currentState = GameState::Menu;
+    AppState currentState = AppState::Menu;
     sf::Clock deltaClock;
+    bool pauza = false;
+    GameState zapis;
 
     while (window.isOpen()) {
         sf::Time dt = deltaClock.restart();
@@ -25,7 +28,7 @@ int main() {
                 window.close();
             }
             if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-                if (currentState == GameState::Menu) {
+                if (currentState == AppState::Menu) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Up) {
                         menu.moveUp();
                     }
@@ -33,28 +36,44 @@ int main() {
                         menu.moveDown();
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 0) {
-                        currentState = GameState::Playing;
+                        currentState = AppState::Playing;
                     }
-                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2) {
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1) {
                         window.close();
                     }
                 }
-                else if (currentState == GameState::Playing) {
+                else if (currentState == AppState::Playing) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
                         window.close();
+                    }
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::P) {
+                        pauza = !pauza;
+                        if (pauza) {
+                            zapis.capture(game.getPaletka(), game.getPilka(), game.getBloki());
+                            std::cout << "PAUZA - zapisano stan gry\n";
+                        }
+                    }
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::S) {
+                        GameState zapisPliku;
+                        zapisPliku.capture(game.getPaletka(), game.getPilka(), game.getBloki());
+                        if (zapisPliku.saveToFile("zapis.txt")) {
+                            std::cout << "Gra zapisana!\n";
+                        } else {
+                            std::cout << "Blad zapisu!\n";
+                        }
                     }
                 }
             }
         }
 
-        if (currentState == GameState::Playing) {
+        if (currentState == AppState::Playing && !pauza) {
             game.update(dt);
         }
 
         window.clear(sf::Color(20, 20, 30));
-        if (currentState == GameState::Menu)
+        if (currentState == AppState::Menu)
             menu.draw(window);
-        else if (currentState == GameState::Playing)
+        else if (currentState == AppState::Playing)
             game.render(window);
         window.display();
     }

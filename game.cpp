@@ -20,7 +20,13 @@ Game::Game()
         for (int x = 0; x < ILOSC_KOLUMN; x++) {
             float posX = x * (ROZMIAR_BLOKU_X + 2.f);
             float posY = y * (ROZMIAR_BLOKU_Y + 2.f) + 50.f;
-            int L = (y < 1) ? 3 : (y < 3) ? 2 : 1;
+            int L = 0;
+            if (y == 0)
+                L = 1;
+            if (y >= 1)
+                L = 2;
+            if (y >= 2)
+                L = 3;
             m_bloki.emplace_back(sf::Vector2f(posX, posY), sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y), L);
         }
     }

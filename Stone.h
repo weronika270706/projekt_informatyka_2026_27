@@ -1,13 +1,13 @@
 #include <SFML/Graphics.hpp>
 #pragma once
-#include <array> //uzywamy array zmaist stderr
+#include <array> //uzywam array zmaist stderr
 
 class Stone : public sf:: RectangleShape //Dziedziczenie
 {
 private:
     int m_punktyZycia; //biezaca wytrzymalosc bloku
     bool m_jestZniszczony; //flaga okreslajaca czy blok zostal zniszcony
-    static const std::array<sf::Color, 4> m_colorLUT; //STATYCZNA TABLICA PZREGLODWOA LUT DO MAPOWANIA HP NA KOLOR
+    static const std::array<sf::Color, 4> m_colorLUT;
 
 
 public:
@@ -21,6 +21,11 @@ public:
     bool isDestroyed() const
     {
         return m_jestZniszczony;
+    }
+
+    int getHp() const
+    {
+        return m_punktyZycia;
     }
 
     void draw(sf::RenderTarget& target) const

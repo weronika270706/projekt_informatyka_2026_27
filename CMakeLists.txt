@@ -19,5 +19,6 @@ add_executable(Arkanoid main.cpp
         pilka.h
         Stone.h
         game.h
-        menu.h)
+        menu.h
+        GameState.h)
 target_link_libraries(Arkanoid PRIVATE SFML::Graphics)

@@ -14,13 +14,13 @@ struct BlockData {
 };
 
 class GameState {
-    private:
+private:
     sf::Vector2f paddlePosition;
     sf::Vector2f ballPosition;
     sf::Vector2f ballVelocity;
     std::vector<BlockData> blocks;
 
-    public:
+public:
     void capture(const Paletka& paletka, const Pilka& pilka, const std::vector<Stone>& stones) {
         paddlePosition = {paletka.getX(), paletka.getY()};
         ballPosition = {pilka.getX(), pilka.getY()};
@@ -39,17 +39,17 @@ class GameState {
         std::ofstream file(filename);
         if (!file.is_open()) return false;
 
-        // Zapis Paletki
+        //paletki
         file << paddlePosition.x << " " << paddlePosition.y << "\n";
 
-        // Zapis Piłki
+        //piłki
         file << ballPosition.x << " " << ballPosition.y << " "
              << ballVelocity.x << " " << ballVelocity.y << "\n";
 
-        // Zapis liczby bloków
+        //l. bloków
         file << blocks.size() << "\n";
 
-        // Zapis bloków
+        //bloków
         for (const auto& block : blocks) {
             file << block.x << " " << block.y << " " << block.hp << "\n";
         }
