@@ -39,6 +39,15 @@ int main() {
                         currentState = AppState::Playing;
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1) {
+                        GameState wczytanie;
+                        if (wczytanie.loadFromFile("zapis.txt")) {
+                            wczytanie.apply(game.getPaletka(), game.getPilka(), game.getBloki());
+                            currentState = AppState::Playing;
+                        } else {
+                            std::cout << "Blad wczytywania!\n";
+                        }
+                    }
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2) {
                         window.close();
                     }
                 }

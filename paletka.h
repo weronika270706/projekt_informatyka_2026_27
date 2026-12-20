@@ -43,6 +43,12 @@ public:
         target.draw(shape);
     }
 
+    void setPosition(sf::Vector2f pos) {
+        x = pos.x;
+        y = pos.y;
+        shape.setPosition({x, y});
+    }
+
     float getX() const { return x; }
     float getY() const { return y; }
     float getSzerokosc() const { return szerokosc; }

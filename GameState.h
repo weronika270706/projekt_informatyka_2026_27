@@ -14,13 +14,13 @@ struct BlockData {
 };
 
 class GameState {
-private:
+    private:
     sf::Vector2f paddlePosition;
     sf::Vector2f ballPosition;
     sf::Vector2f ballVelocity;
     std::vector<BlockData> blocks;
 
-public:
+    public:
     void capture(const Paletka& paletka, const Pilka& pilka, const std::vector<Stone>& stones) {
         paddlePosition = {paletka.getX(), paletka.getY()};
         ballPosition = {pilka.getX(), pilka.getY()};
@@ -39,22 +39,58 @@ public:
         std::ofstream file(filename);
         if (!file.is_open()) return false;
 
-        //paletki
-        file << paddlePosition.x << " " << paddlePosition.y << "\n";
+        // Zapis Paletki
+        file << "PADDLE " << paddlePosition.x << " " << paddlePosition.y << "\n";
 
-        //piłki
-        file << ballPosition.x << " " << ballPosition.y << " "
+        // Zapis Piłki
+        file << "BALL " << ballPosition.x << " " << ballPosition.y << " "
              << ballVelocity.x << " " << ballVelocity.y << "\n";
 
-        //l. bloków
-        file << blocks.size() << "\n";
+        // Zapis liczby bloków
+        file << "BLOCKS_COUNT " << blocks.size() << "\n";
 
-        //bloków
+        // Zapis bloków
         for (const auto& block : blocks) {
             file << block.x << " " << block.y << " " << block.hp << "\n";
         }
 
         file.close();
         return true;
+    }
+
+    bool loadFromFile(const std::string& filename) {
+        std::ifstream file(filename);
+        if (!file.is_open()) return false;
+
+        std::string label;
+
+        if (file >> label >> paddlePosition.x >> paddlePosition.y) {
+        }
+        if (file >> label >> ballPosition.x >> ballPosition.y >> ballVelocity.x >> ballVelocity.y) {
+        }
+        int blocksCount;
+        file >> label >> blocksCount;
+
+        blocks.clear();
+        for (int i = 0; i < blocksCount; ++i) {
+            float x, y;
+            int hp;
+            file >> x >> y >> hp;
+            blocks.push_back({x, y, hp});
+        }
+        file.close();
+        return true;
+    }
+
+    void apply(Paletka& p, Pilka& b, std::vector<Stone>& stones) {
+        p.setPosition(paddlePosition);
+
+        b.reset(ballPosition, ballVelocity);
+
+        stones.clear();
+        sf::Vector2f size((800.f - (6 - 1) * 2.f) / 6, 25.f);
+        for (const auto& data : blocks) {
+            stones.emplace_back(sf::Vector2f(data.x, data.y), size, data.hp);
+        }
     }
 };

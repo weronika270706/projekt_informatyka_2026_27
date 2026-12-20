@@ -71,6 +71,14 @@ public:
         target.draw(shape);
     }
 
+    void reset(sf::Vector2f pos, sf::Vector2f vel) {
+        x = pos.x;
+        y = pos.y;
+        vx = vel.x;
+        vy = vel.y;
+        shape.setPosition({x, y});
+    }
+
     float getX() const { return x; }
     float getY() const { return y; }
     float getVx() const { return vx; }

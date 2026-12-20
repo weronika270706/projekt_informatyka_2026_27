@@ -7,7 +7,7 @@ Menu::Menu(float szerokosc, float wysokosc)
         std::cout << "Nie udalo sie wczytac czcionki!\n";
     }
 
-    const std::vector<std::string> NAZWY = {"Nowa gra", "Wyjscie"};
+    const std::vector<std::string> NAZWY = {"Nowa gra", "Wczytaj gre", "Wyjscie"};
     const float ODSTEP = wysokosc / (NAZWY.size() + 1);
 
     for (int i = 0; i < (int)NAZWY.size(); i++) {
