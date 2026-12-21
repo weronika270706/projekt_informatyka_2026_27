@@ -36,6 +36,8 @@ int main() {
                         menu.moveDown();
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 0) {
+                        game = Game();
+                        pauza = false;
                         currentState = AppState::Playing;
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1) {
@@ -77,6 +79,9 @@ int main() {
 
         if (currentState == AppState::Playing && !pauza) {
             game.update(dt);
+            if (game.getPilka().getY() - game.getPilka().getRadius() > HEIGHT) {
+                currentState = AppState::Menu;
+            }
         }
 
         window.clear(sf::Color(20, 20, 30));
