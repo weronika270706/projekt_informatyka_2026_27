@@ -7,8 +7,6 @@
 enum class AppState { Menu, Playing, Scores, Exiting };
 
 int main() {
-    const float WIDTH = 800.f;
-    const float HEIGHT = 600.f;
 
     sf::RenderWindow window(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "Arkanoid");
     window.setFramerateLimit(60);

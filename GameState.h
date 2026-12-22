@@ -6,6 +6,8 @@
 #include <vector>
 #include <fstream>
 #include <string>
+#include "game.h"
+
 
 
 struct BlockData {
@@ -88,7 +90,7 @@ class GameState {
         b.reset(ballPosition, ballVelocity);
 
         stones.clear();
-        sf::Vector2f size((800.f - (6 - 1) * 2.f) / 6, 25.f);
+        sf::Vector2f size(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y);
         for (const auto& data : blocks) {
             stones.emplace_back(sf::Vector2f(data.x, data.y), size, data.hp);
         }

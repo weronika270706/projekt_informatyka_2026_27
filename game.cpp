@@ -3,18 +3,12 @@
 #include <optional>
 #include <algorithm>
 
-const float WIDTH = 800.f;
-const float HEIGHT = 600.f;
 
 Game::Game()
     : m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
       m_pilka(320.f, 300.f, 4.f, 3.f, 8.f) {
 
-    // generowanie poziomu
-    const int ILOSC_KOLUMN = 6;
-    const int ILOSC_WIERSZY = 7;
-    const float ROZMIAR_BLOKU_Y = 25.f;
-    const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
+
 
     for (int y = 0; y < ILOSC_WIERSZY; y++) {
         for (int x = 0; x < ILOSC_KOLUMN; x++) {

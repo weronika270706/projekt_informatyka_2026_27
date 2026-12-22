@@ -5,6 +5,12 @@
 #include "Stone.h"
 #include <vector>
 
+const float WIDTH = 800.f;
+const float HEIGHT = 600.f;
+const int ILOSC_KOLUMN = 6;
+const int ILOSC_WIERSZY = 7;
+const float ROZMIAR_BLOKU_Y = 25.f;
+const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
 
 class Game {
 private:
