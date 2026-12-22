@@ -22,3 +22,6 @@ add_executable(Arkanoid main.cpp
         menu.h
         GameState.h)
 target_link_libraries(Arkanoid PRIVATE SFML::Graphics)
+
+add_executable(Testy testy.cpp)
+target_link_libraries(Testy PRIVATE SFML::Graphics)
