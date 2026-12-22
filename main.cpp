@@ -80,6 +80,10 @@ int main() {
             if (game.getPilka().getY() - game.getPilka().getRadius() > HEIGHT) {
                 currentState = AppState::Menu;
             }
+            if (game.getBloki().empty()) {
+                std::cout << "WYGRANA!\n";
+                currentState = AppState::Menu;
+            }
         }
 
         window.clear(sf::Color(20, 20, 30));
