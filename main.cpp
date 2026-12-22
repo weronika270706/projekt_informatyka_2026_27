@@ -1,3 +1,11 @@
+/*
+Temat projektu: Gra Arkanoid
+Zakres: gra dla jednego gracza, bez przeciwnikow. Gracz steruje paletka
+i odbija pilke, ktora zbija bloki. Bloki maja od 1 do 3 zyc. Kazde trafienie
+w blok daje 1 punkt, punkty nie sa odejmowane. Gracz przegrywa, gdy pilka
+spadnie ponizej okna, a wygrywa po zbiciu wszystkich blokow.
+*/
+
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "game.h"
