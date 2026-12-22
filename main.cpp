@@ -6,6 +6,14 @@
 
 enum class AppState { Menu, Playing, Scores, Exiting };
 
+int sumaHP(const std::vector<Stone>& bloki) {
+    int suma = 0;
+    for (const auto& blok : bloki) {
+        suma += blok.getHp();
+    }
+    return suma;
+}
+
 int main() {
 
     sf::RenderWindow window(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "Arkanoid");
@@ -13,6 +21,7 @@ int main() {
 
     Menu menu(window.getSize().x, window.getSize().y);
     Game game;
+    const int START_HP = sumaHP(game.getBloki());
     AppState currentState = AppState::Menu;
     sf::Clock deltaClock;
     bool pauza = false;
@@ -78,10 +87,12 @@ int main() {
         if (currentState == AppState::Playing && !pauza) {
             game.update(dt);
             if (game.getPilka().getY() - game.getPilka().getRadius() > HEIGHT) {
+                std::cout << "Wynik: " << START_HP - sumaHP(game.getBloki()) << "\n";
                 currentState = AppState::Menu;
             }
             if (game.getBloki().empty()) {
                 std::cout << "WYGRANA!\n";
+                std::cout << "Wynik: " << START_HP - sumaHP(game.getBloki()) << "\n";
                 currentState = AppState::Menu;
             }
         }
